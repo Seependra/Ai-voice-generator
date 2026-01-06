@@ -1,0 +1,5 @@
+{
+  "name": "CPEX - Realistic AI Voice Generator",
+  "description": "A world-class text-to-speech application that utilizes Gemini's high-fidelity audio models to generate natural-sounding, emotive speech with multiple character voices and download capabilities.",
+  "requestFramePermissions": []
+}
