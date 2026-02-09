@@ -1,7 +1,7 @@
 
 import { GoogleGenAI, Modality } from "@google/genai";
-import { SAMPLE_RATE } from "../constants";
-import { decodeBase64, createWavBlob } from "./audioUtils";
+import { SAMPLE_RATE } from "../constants.ts";
+import { decodeBase64, createWavBlob } from "./audioUtils.ts";
 
 const API_KEY = process.env.API_KEY || "";
 
@@ -12,10 +12,17 @@ export class GeminiTTSService {
     this.ai = new GoogleGenAI({ apiKey: API_KEY });
   }
 
-  async generateSpeech(text: string, voiceName: string, emotionInstruction: string): Promise<{ blob: Blob, audioUrl: string }> {
+  async generateSpeech(text: string, voiceName: string, emotionInstruction: string, intensity: number): Promise<{ blob: Blob, audioUrl: string }> {
     try {
-      // Improved prompt for better emotional realism and faster processing
-      const prompt = `Act as a professional voice actor. Speak the following text in a ${emotionInstruction} tone: "${text}"`;
+      // Determine intensity prefix
+      let intensityPrefix = "";
+      if (intensity <= 20) intensityPrefix = "barely perceptible, extremely subtle ";
+      else if (intensity <= 40) intensityPrefix = "slight, understated ";
+      else if (intensity >= 60 && intensity < 85) intensityPrefix = "strong, clear ";
+      else if (intensity >= 85) intensityPrefix = "extreme, over-the-top, maximum ";
+
+      // Streamlined prompt for maximum response speed with acting instructions
+      const prompt = `Professional Voice Acting [${intensityPrefix}${emotionInstruction}]: ${text}`;
 
       const response = await this.ai.models.generateContent({
         model: "gemini-2.5-flash-preview-tts",
@@ -32,7 +39,7 @@ export class GeminiTTSService {
 
       const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
       if (!base64Audio) {
-        throw new Error("No audio received. Try a shorter text or check connection.");
+        throw new Error("Empty audio response.");
       }
 
       const pcmBytes = decodeBase64(base64Audio);
@@ -41,7 +48,7 @@ export class GeminiTTSService {
 
       return { blob: wavBlob, audioUrl };
     } catch (error) {
-      console.error("TTS Generation Error:", error);
+      console.error("TTS Service Error:", error);
       throw error;
     }
   }

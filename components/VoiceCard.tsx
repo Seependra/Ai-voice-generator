@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Voice } from '../types';
+import { Voice } from '../types.ts';
 
 interface VoiceCardProps {
   voice: Voice;

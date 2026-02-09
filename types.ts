@@ -19,6 +19,7 @@ export interface GeneratedAudio {
   text: string;
   voice: Voice;
   emotion: Emotion;
+  intensity: number;
   timestamp: number;
   audioUrl: string;
   blob: Blob;

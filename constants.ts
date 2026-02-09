@@ -1,51 +1,44 @@
 
-import { Voice, Emotion } from './types';
+import { Voice, Emotion } from './types.ts';
 
 export const VOICES: Voice[] = [
   { 
     id: 'Puck', 
-    name: 'Seepu (Reels Edition)', 
-    description: 'Energetic and punchy. Perfect for Insta Reels & Typography.', 
+    name: 'Seepu (Insta Pro)', 
+    description: 'Ultra punchy, high-impact narration for Reels.', 
     gender: 'male', 
-    previewColor: 'from-yellow-400 to-orange-500' 
+    previewColor: 'from-yellow-400 via-orange-500 to-rose-500' 
   },
   { 
     id: 'Kore', 
-    name: 'Kore', 
-    description: 'Crisp and bright, perfect for narrations.', 
+    name: 'Kore (Elegance)', 
+    description: 'Bright and premium for fashion or luxury reels.', 
     gender: 'female', 
     previewColor: 'from-pink-500 to-rose-500' 
   },
   { 
     id: 'Charon', 
-    name: 'Charon', 
-    description: 'Deep, resonant, and authoritative.', 
+    name: 'Charon (Cinema)', 
+    description: 'Deep, resonant authority for intense visuals.', 
     gender: 'male', 
-    previewColor: 'from-slate-600 to-slate-800' 
-  },
-  { 
-    id: 'Fenrir', 
-    name: 'Fenrir', 
-    description: 'Warm and friendly storytelling voice.', 
-    gender: 'male', 
-    previewColor: 'from-orange-500 to-amber-600' 
+    previewColor: 'from-zinc-600 to-black' 
   },
   { 
     id: 'Zephyr', 
-    name: 'Zephyr', 
-    description: 'Smooth, airy, and calming.', 
+    name: 'Zephyr (Smooth)', 
+    description: 'Calm, airy, and rhythmic for poetic typography.', 
     gender: 'female', 
-    previewColor: 'from-emerald-400 to-teal-600' 
+    previewColor: 'from-cyan-400 to-indigo-600' 
   }
 ];
 
 export const EMOTIONS: Emotion[] = [
-  { id: 'neutral', label: 'Neutral', instruction: 'natural and calm', icon: 'fa-minus' },
-  { id: 'vlog', label: 'Vlog', instruction: 'casual, relatable, and slightly fast-paced for a vlog', icon: 'fa-camera' },
-  { id: 'hype', label: 'Hype', instruction: 'high energy, punchy, and excited for a promotion', icon: 'fa-fire' },
-  { id: 'story', label: 'Story', instruction: 'expressive, slow, and captivating like a narrator', icon: 'fa-book-open' },
-  { id: 'dramatic', label: 'Dramatic', instruction: 'intense, emotional, and serious with heavy pauses', icon: 'fa-masks-theater' },
-  { id: 'whisper', label: 'Whisper', instruction: 'whispering quietly and intimately', icon: 'fa-comment-dots' },
+  { id: 'vlog', label: 'Vlog', instruction: 'fast-paced, relatable, and casual', icon: 'fa-video' },
+  { id: 'hype', label: 'Hype', instruction: 'extreme high energy, punchy, and excited', icon: 'fa-fire-flame-curved' },
+  { id: 'dramatic', label: 'Dramatic', instruction: 'intense, serious, with dramatic pauses', icon: 'fa-masks-theater' },
+  { id: 'story', label: 'Narrator', instruction: 'expressive storytelling tone', icon: 'fa-microphone' },
+  { id: 'serious', label: 'Serious', instruction: 'formal, deep, and authoritative', icon: 'fa-user-tie' },
+  { id: 'whisper', label: 'Whisper', instruction: 'soft, intimate, and quiet', icon: 'fa-wind' },
 ];
 
 export const SAMPLE_RATE = 24000;
